@@ -1,0 +1,42 @@
+body {
+  font-family: system-ui, Arial, sans-serif;
+  color: #222;
+  margin: 0;
+  padding: 16px;
+}
+
+.main {
+  max-width: 700px;
+}
+
+.upute {
+  background: #fff8e1;
+  border: 1px solid #e6d8a8;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+form {
+  margin-bottom: 10px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 70px;
+}
+
+.comments article {
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.comments article strong {
+  display: block;
+}
+
+.comments article p {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
