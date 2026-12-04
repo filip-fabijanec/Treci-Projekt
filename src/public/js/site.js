@@ -126,10 +126,12 @@ function draw() {
     ctx.strokeStyle = "darkgray";
     ctx.lineWidth = 1;
     ctx.strokeRect(paddle.x, paddle.y, paddle.width, paddle.height);
+    ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
     ctx.fillStyle = "white";
     ctx.strokeStyle = "black";
     ctx.lineWidth = 1;
     ctx.fillRect(ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2);
+    ctx.strokeRect(ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2);
   }
 }
 
