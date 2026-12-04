@@ -3,7 +3,7 @@ const CANVAS_W = 920;
 const CANVAS_H = 700;
 const BRICK_ROWS = 5;
 const BRICK_COLS = 10;
-const BALL_SPEED = 0;   
+const BALL_SPEED = 5;
 const BRICK_WIDTH = 60;
 const BRICK_HEIGHT = 30;
 const BRICK_X = 90;
@@ -97,6 +97,28 @@ document.addEventListener("keydown", function (e) {
 
 // Jedan korak logike
 function update() {
+  if(state === "PLAYING") {
+    if(leftPressed) {
+      paddle.x -= paddle.speed;
+      if(paddle.x < 0) {
+        paddle.x = 0;
+      }
+    }
+    if(rightPressed) {
+      paddle.x += paddle.speed;
+      if(paddle.x + paddle.width > CANVAS_W) {
+        paddle.x = CANVAS_W - paddle.width;
+      }
+    }
+    ball.x += ball.speedX;
+    ball.y += ball.speedY;
+    if(ball.x - ball.radius < 0 || ball.x + ball.radius > CANVAS_W) {
+      ball.speedX = -ball.speedX;
+    }
+    if(ball.y - ball.radius < 0 || ball.y + ball.radius > CANVAS_H) {
+      ball.speedY = -ball.speedY;
+    }
+  }
 }
 
 // Crtanje svega prema trenutnom stanju
