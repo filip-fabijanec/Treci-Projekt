@@ -76,11 +76,11 @@ function draw() {
   if(state === "START") {
     ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
     ctx.fillStyle = "white";
-    ctx.font = "36px Helvetica, Verdana, sans-serif, bold";
+    ctx.font = "bold 36px Helvetica, Verdana, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("BREAKOUT", CANVAS_W / 2, CANVAS_H / 2);
     ctx.fillStyle = "white";
-    ctx.font = "18px Helvetica, Verdana, sans-serif, bold, italic";
+    ctx.font = "italic bold 18px Helvetica, Verdana, sans-serif";
     ctx.fillText("Press SPACE to begin", CANVAS_W / 2, CANVAS_H / 2 + 10);
   }
 }
@@ -89,8 +89,7 @@ function draw() {
 function loop() {
   update();
   draw();
-  requestAnimationFrame(loop);
 }
 
 init();
-loop();
+setInterval(loop, 20);
