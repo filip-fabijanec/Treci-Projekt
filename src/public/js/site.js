@@ -15,7 +15,7 @@ const PADDLE_HEIGHT = 30;
 const BALL_RADIUS = 10;
 const BALL_X = CANVAS_W / 2;
 const BALL_Y = CANVAS_H / 2;
-const PADDLE_SPEED = 5;
+const PADDLE_SPEED = 10;
 const BRICK_X_OFFSET = 20;
 const BRICK_Y_OFFSET = 50;
 
@@ -27,7 +27,7 @@ const ctx = canvas.getContext("2d");
 // Stanje igre 
 let state = "START";     // START, PLAYING, GAME_OVER, WON
 let score = 0;
-let highScore = 0;
+let highScore = localStorage.getItem("highScore") || 0;
 let leftPressed = false;
 let rightPressed = false;
 
@@ -117,6 +117,14 @@ function update() {
     if(ball.x - ball.radius < 0 || ball.x + ball.radius > CANVAS_W) {
       ball.speedX = -ball.speedX;
     }
+    if(ball.y + ball.radius > CANVAS_H) {
+      state = "GAME_OVER";
+      if(score > highScore) {
+        highScore = score;
+        localStorage.setItem("highScore", highScore);
+      }
+      score = 0;
+    }
     if(ball.y - ball.radius < 0 || ball.y + ball.radius > CANVAS_H) {
       ball.speedY = -ball.speedY;
     }
@@ -130,7 +138,7 @@ function update() {
           if(ball.x + ball.radius > brick.x && ball.x - ball.radius < brick.x + brick.width &&
              ball.y + ball.radius > brick.y && ball.y - ball.radius < brick.y + brick.height) {
             brick.destroyed = true;
-            score += 10;
+            score += 1;
             ball.speedY = -ball.speedY;
           }
         }
