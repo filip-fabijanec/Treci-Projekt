@@ -1,6 +1,6 @@
 // Konstante
-const CANVAS_W = 820;
-const CANVAS_H = 600;
+const CANVAS_W = 1020;
+const CANVAS_H = 900;
 const BRICK_ROWS = 5;
 const BRICK_COLS = 10;
 const BALL_SPEED = 0;   
