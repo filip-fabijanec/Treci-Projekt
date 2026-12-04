@@ -16,6 +16,8 @@ const BALL_RADIUS = 10;
 const BALL_X = CANVAS_W / 2;
 const BALL_Y = CANVAS_H / 2;
 const PADDLE_SPEED = 5;
+const BRICK_X_OFFSET = 20;
+const BRICK_Y_OFFSET = 50;
 
 
 // Canvas i kontekst
@@ -43,8 +45,8 @@ function init() {
   for (let r = 0; r < BRICK_ROWS; r++) {
     for (let c = 0; c < BRICK_COLS; c++) {
       bricks.push({
-        x: c * BRICK_X,
-        y: r * BRICK_Y,
+        x: c * BRICK_X + BRICK_X_OFFSET,
+        y: r * BRICK_Y + BRICK_Y_OFFSET,
         width: BRICK_WIDTH,
         height: BRICK_HEIGHT,
         destroyed: false
@@ -118,6 +120,22 @@ function update() {
     if(ball.y - ball.radius < 0 || ball.y + ball.radius > CANVAS_H) {
       ball.speedY = -ball.speedY;
     }
+    if(ball.y + ball.radius > paddle.y && ball.x > paddle.x && ball.x < paddle.x + paddle.width) {
+      ball.speedY = -ball.speedY;
+    }
+    for (let r = 0; r < BRICK_ROWS; r++) {
+      for (let c = 0; c < BRICK_COLS; c++) {
+        let brick = bricks[r * BRICK_COLS + c];
+        if (!brick.destroyed) {
+          if(ball.x + ball.radius > brick.x && ball.x - ball.radius < brick.x + brick.width &&
+             ball.y + ball.radius > brick.y && ball.y - ball.radius < brick.y + brick.height) {
+            brick.destroyed = true;
+            score += 10;
+            ball.speedY = -ball.speedY;
+          }
+        }
+      }
+    }
   }
 }
 
@@ -144,7 +162,7 @@ function draw() {
           ctx.fillStyle = colors[r];
           ctx.shadowBlur = 10;
           ctx.shadowColor = "white";
-          ctx.fillRect(brick.x + 20, brick.y+50, brick.width, brick.height);
+          ctx.fillRect(brick.x, brick.y, brick.width, brick.height);
         }
       }
     }
