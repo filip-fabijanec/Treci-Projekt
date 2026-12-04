@@ -12,8 +12,8 @@ const PADDLE_X = CANVAS_W / 2 - 60;
 const PADDLE_Y = CANVAS_H - 40;
 const PADDLE_WIDTH = 120;
 const PADDLE_HEIGHT = 30;
-const BALL_RADIUS = 15;
-const PADDLE_SPEED = 10;
+const BALL_RADIUS = 10;
+const PADDLE_SPEED = 15;
 const BRICK_X_OFFSET = 20;
 const BRICK_Y_OFFSET = 50;
 const MAX_BALL_SPEED = 10;
@@ -140,12 +140,11 @@ function update() {
         highScore = score;
         localStorage.setItem("highScore", highScore);
       }
-      score = 0;
     }
     if(ball.y - ball.radius < 0) {
       ball.speedY = -ball.speedY;
     }
-    if(ball.y + ball.radius > paddle.y && ball.y - ball.radius < paddle.y + paddle.height && ball.x > paddle.x && ball.x < paddle.x + paddle.width && ball.speedY > 0) {
+    if(ball.y + ball.radius >= paddle.y && ball.y - ball.radius <= paddle.y + paddle.height && ball.x + ball.radius >= paddle.x && ball.x - ball.radius <= paddle.x + paddle.width && ball.speedY > 0) {
       ball.speedY = -Math.abs(ball.speedY);
       if(ball.x < paddle.x + paddle.width / 2) {
         ball.speedX = -Math.abs(ball.speedX);
@@ -163,16 +162,16 @@ function update() {
 
           if(outsideX && outsideY) {
             if(ball.speedX > 0) {
-              ball.speedX = Math.min(ball.speedX + 1, MAX_BALL_SPEED);
+              ball.speedX = -Math.min(ball.speedX + 1, MAX_BALL_SPEED);
             }
             else {
-              ball.speedX = Math.max(ball.speedX - 1, -MAX_BALL_SPEED);
+              ball.speedX = -Math.max(ball.speedX - 1, -MAX_BALL_SPEED);
             }
             if(ball.speedY > 0) {
-              ball.speedY = Math.min(ball.speedY + 1, MAX_BALL_SPEED);
+              ball.speedY = -Math.min(ball.speedY + 1, MAX_BALL_SPEED);
             }
             else {
-              ball.speedY = Math.max(ball.speedY - 1, -MAX_BALL_SPEED);
+              ball.speedY = -Math.max(ball.speedY - 1, -MAX_BALL_SPEED);
             }
           }
           else if(outsideX) {
