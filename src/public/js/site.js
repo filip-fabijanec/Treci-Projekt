@@ -132,6 +132,9 @@ function update() {
       ball.speedY = -ball.speedY;
     }
     if(ball.y + ball.radius > paddle.y && ball.x > paddle.x && ball.x < paddle.x + paddle.width && ball.speedY > 0) {
+      if(ball.x < paddle.x + paddle.width / 2) {
+        ball.speedX = -Math.abs(ball.speedX);
+      }
       ball.speedY = -ball.speedY;
     }
     for(let brick of bricks) {
