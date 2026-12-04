@@ -55,7 +55,9 @@ function init() {
 
 document.addEventListener("keypress", function (e) {
   if (e.code === "Space") {
-    state="PLAYING";
+    if(state === "START") {
+      state="PLAYING";
+    }
   }
 });
 
@@ -89,10 +91,24 @@ function draw() {
     ctx.fillStyle = "white";
     ctx.font = "bold 36px Helvetica, Verdana, sans-serif";
     ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
     ctx.fillText("BREAKOUT", CANVAS_W / 2, CANVAS_H / 2);
     ctx.fillStyle = "white";
     ctx.font = "italic bold 18px Helvetica, Verdana, sans-serif";
+    ctx.textBaseline = "top";
     ctx.fillText("Press SPACE to begin", CANVAS_W / 2, CANVAS_H / 2 + 10);
+  }
+  if(state === "PLAYING") {
+    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    for (let r = 0; r < BRICK_ROWS; r++) {
+      for (let c = 0; c < BRICK_COLS; c++) {
+        let brick = bricks[r * BRICK_COLS + c];
+        if (!brick.destroyed) {
+          ctx.fillStyle = colors[r];
+          ctx.fillRect(brick.x, brick.y, brick.width, brick.height);
+        }
+      }
+    }
   }
 }
 
