@@ -75,14 +75,13 @@ function update() {
 function draw() {
   if(state === "START") {
     ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-    ctx.color = "white";
-    ctx.font = "36px Helvetica, Verdana, sans-serif";
+    ctx.fillStyle = "white";
+    ctx.font = "36px Helvetica, Verdana, sans-serif, bold";
     ctx.textAlign = "center";
     ctx.fillText("BREAKOUT", CANVAS_W / 2, CANVAS_H / 2);
-    ctx.color = "white";
-    ctx.font = "18px Helvetica, Verdana, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("Press SPACE to start", CANVAS_W / 2, CANVAS_H / 2 + 10);
+    ctx.fillStyle = "white";
+    ctx.font = "18px Helvetica, Verdana, sans-serif, bold, italic";
+    ctx.fillText("Press SPACE to begin", CANVAS_W / 2, CANVAS_H / 2 + 10);
   }
 }
 
