@@ -105,10 +105,17 @@ function draw() {
         let brick = bricks[r * BRICK_COLS + c];
         if (!brick.destroyed) {
           ctx.fillStyle = colors[r];
-          ctx.fillRect(brick.x, brick.y, brick.width, brick.height);
+          ctx.fillRect(brick.x + 20, brick.y+50, brick.width, brick.height);
         }
       }
     }
+    ctx.fillStyle = "white";
+    ctx.textAlign = "left";
+    ctx.font = "bold 18px Helvetica, Verdana, sans-serif";
+    ctx.textBaseline = "top";
+    ctx.fillText("Score: " + score, 20, 20);
+    ctx.textAlign = "right";
+    ctx.fillText("High Score: " + highScore, 100, 20);
   }
 }
 
