@@ -1,5 +1,5 @@
 // Konstante
-const CANVAS_W = 800;
+const CANVAS_W = 820;
 const CANVAS_H = 600;
 const BRICK_ROWS = 5;
 const BRICK_COLS = 10;
@@ -115,7 +115,7 @@ function draw() {
     ctx.textBaseline = "top";
     ctx.fillText("Score: " + score, 20, 20);
     ctx.textAlign = "right";
-    ctx.fillText("High Score: " + highScore, 100, 20);
+    ctx.fillText("High Score: " + highScore, 20, 20);
   }
 }
 
