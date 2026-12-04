@@ -120,7 +120,7 @@ function draw() {
         let brick = bricks[r * BRICK_COLS + c];
         if (!brick.destroyed) {
           ctx.fillStyle = colors[r];
-          ctx.shadowBlur = 20;
+          ctx.shadowBlur = 10;
           ctx.shadowColor = "white";
           ctx.fillRect(brick.x + 20, brick.y+50, brick.width, brick.height);
         }
@@ -134,15 +134,9 @@ function draw() {
     ctx.textAlign = "right";
     ctx.fillText("High Score: " + highScore, CANVAS_W - 100, 20);
     ctx.fillStyle = "gray";
-    ctx.strokeStyle = "darkgray";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(paddle.x, paddle.y, paddle.width, paddle.height);
     ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
     ctx.fillStyle = "white";
-    ctx.strokeStyle = "black";
-    ctx.lineWidth = 3;
     ctx.fillRect(ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2);
-    ctx.strokeRect(ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2);
   }
 }
 
