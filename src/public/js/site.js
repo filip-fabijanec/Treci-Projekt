@@ -13,8 +13,6 @@ const PADDLE_Y = CANVAS_H - 40;
 const PADDLE_WIDTH = 120;
 const PADDLE_HEIGHT = 30;
 const BALL_RADIUS = 10;
-const BALL_X = CANVAS_W / 2;
-const BALL_Y = CANVAS_H / 2;
 const PADDLE_SPEED = 10;
 const BRICK_X_OFFSET = 20;
 const BRICK_Y_OFFSET = 50;
@@ -61,11 +59,11 @@ function init() {
     speed: PADDLE_SPEED
   };
   ball = {
-    x: BALL_X,
-    y: BALL_Y,
+    x: PADDLE_X + PADDLE_WIDTH / 2,
+    y: PADDLE_Y - BALL_RADIUS,
     radius: BALL_RADIUS,
     speedX: BALL_SPEED,
-    speedY: BALL_SPEED
+    speedY: -BALL_SPEED
   };
 }
 
