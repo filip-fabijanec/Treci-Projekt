@@ -25,7 +25,6 @@ let colors = ["rgb(153,51,0)","rgb(255,0,0)", "rgb(255,153,204)", "rgb(0,255,0)"
 
 // Priprema igre
 function init() {
-  document.querySelector(".title").style.display = "none";
   for (let r = 0; r < BRICK_ROWS; r++) {
     for (let c = 0; c < BRICK_COLS; c++) {
       bricks.push({
@@ -58,12 +57,24 @@ document.addEventListener("keypress", function (e) {
   if (e.code === "Space") {
     state="PLAYING";
   }
+});
+
+document.addEventListener("keyup", function (e) {
+  if(e.code === "arrowleft") {
+    leftPressed = false;
+  }
+  if(e.code === "arrowright") {
+    rightPressed = false;
+  }
+});
+
+document.addEventListener("keydown", function (e) {
   if(e.code === "arrowleft") {
     leftPressed = true;
   }
   if(e.code === "arrowright") {
     rightPressed = true;
-  }
+  } 
 });
 
 
