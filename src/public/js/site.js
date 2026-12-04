@@ -25,6 +25,8 @@ let colors = ["rgb(153,51,0)","rgb(255,0,0)", "rgb(255,153,204)", "rgb(0,255,0)"
 
 // Priprema igre
 function init() {
+  canvas.width = CANVAS_W;
+  canvas.height = CANVAS_H;
   for (let r = 0; r < BRICK_ROWS; r++) {
     for (let c = 0; c < BRICK_COLS; c++) {
       bricks.push({
