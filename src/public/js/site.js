@@ -4,6 +4,19 @@ const CANVAS_H = 700;
 const BRICK_ROWS = 5;
 const BRICK_COLS = 10;
 const BALL_SPEED = 0;   
+const BRICK_WIDTH = 60;
+const BRICK_HEIGHT = 30;
+const BRICK_X = 90;
+const BRICK_Y = 45;
+const PADDLE_X = CANVAS_W / 2 - 60;
+const PADDLE_Y = CANVAS_H - 40;
+const PADDLE_WIDTH = 120;
+const PADDLE_HEIGHT = 30;
+const BALL_RADIUS = 10;
+const BALL_X = CANVAS_W / 2;
+const BALL_Y = CANVAS_H / 2;
+const PADDLE_SPEED = 5;
+
 
 // Canvas i kontekst
 const canvas = document.getElementById("game");
@@ -30,25 +43,25 @@ function init() {
   for (let r = 0; r < BRICK_ROWS; r++) {
     for (let c = 0; c < BRICK_COLS; c++) {
       bricks.push({
-        x: c * 90,
-        y: r * 45,
-        width: 60,
-        height: 30,
+        x: c * BRICK_X,
+        y: r * BRICK_Y,
+        width: BRICK_WIDTH,
+        height: BRICK_HEIGHT,
         destroyed: false
       });
     }
   }
   paddle = {
-    x: CANVAS_W / 2 - 60,
-    y: CANVAS_H - 40,
-    width: 120,
-    height: 30,
-    speed: 5
+    x: PADDLE_X,
+    y: PADDLE_Y,
+    width: PADDLE_WIDTH,
+    height: PADDLE_HEIGHT,
+    speed: PADDLE_SPEED
   };
   ball = {
-    x: CANVAS_W / 2,
-    y: CANVAS_H / 2,
-    radius: 10,
+    x: BALL_X,
+    y: BALL_Y,
+    radius: BALL_RADIUS,
     speedX: BALL_SPEED,
     speedY: BALL_SPEED
   };
@@ -64,19 +77,19 @@ document.addEventListener("keypress", function (e) {
 });
 
 document.addEventListener("keyup", function (e) {
-  if(e.code === "arrowleft") {
+  if(e.code === "ArrowLeft") {
     leftPressed = false;
   }
-  if(e.code === "arrowright") {
+  if(e.code === "ArrowRight") {
     rightPressed = false;
   }
 });
 
 document.addEventListener("keydown", function (e) {
-  if(e.code === "arrowleft") {
+  if(e.code === "ArrowLeft") {
     leftPressed = true;
   }
-  if(e.code === "arrowright") {
+  if(e.code === "ArrowRight") {
     rightPressed = true;
   } 
 });
@@ -108,15 +121,13 @@ function draw() {
         if (!brick.destroyed) {
           ctx.fillStyle = colors[r];
           ctx.shadowBlur = 20;
-          ctx.shadowColor = "black";
+          ctx.shadowColor = "white";
           ctx.fillRect(brick.x + 20, brick.y+50, brick.width, brick.height);
         }
       }
     }
     ctx.fillStyle = "white";
     ctx.textAlign = "left";
-    ctx.shadowBlur = 20;
-    ctx.shadowColor = "black";
     ctx.font = "bold 18px Helvetica, Verdana, sans-serif";
     ctx.textBaseline = "top";
     ctx.fillText("Score: " + score, 20, 20);
@@ -124,12 +135,12 @@ function draw() {
     ctx.fillText("High Score: " + highScore, CANVAS_W - 100, 20);
     ctx.fillStyle = "gray";
     ctx.strokeStyle = "darkgray";
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 3;
     ctx.strokeRect(paddle.x, paddle.y, paddle.width, paddle.height);
     ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
     ctx.fillStyle = "white";
     ctx.strokeStyle = "black";
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 3;
     ctx.fillRect(ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2);
     ctx.strokeRect(ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2);
   }
