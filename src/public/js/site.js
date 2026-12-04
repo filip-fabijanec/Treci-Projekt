@@ -39,10 +39,10 @@ function init() {
     }
   }
   paddle = {
-    x: CANVAS_W / 2 - 50,
-    y: CANVAS_H - 30,
-    width: 100,
-    height: 20,
+    x: CANVAS_W / 2 - 60,
+    y: CANVAS_H - 40,
+    width: 120,
+    height: 30,
     speed: 5
   };
   ball = {
@@ -107,17 +107,29 @@ function draw() {
         let brick = bricks[r * BRICK_COLS + c];
         if (!brick.destroyed) {
           ctx.fillStyle = colors[r];
+          ctx.shadowBlur = 20;
+          ctx.shadowColor = "black";
           ctx.fillRect(brick.x + 20, brick.y+50, brick.width, brick.height);
         }
       }
     }
     ctx.fillStyle = "white";
     ctx.textAlign = "left";
+    ctx.shadowBlur = 20;
+    ctx.shadowColor = "black";
     ctx.font = "bold 18px Helvetica, Verdana, sans-serif";
     ctx.textBaseline = "top";
     ctx.fillText("Score: " + score, 20, 20);
     ctx.textAlign = "right";
     ctx.fillText("High Score: " + highScore, CANVAS_W - 100, 20);
+    ctx.fillStyle = "gray";
+    ctx.strokeStyle = "darkgray";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(paddle.x, paddle.y, paddle.width, paddle.height);
+    ctx.fillStyle = "white";
+    ctx.strokeStyle = "black";
+    ctx.lineWidth = 1;
+    ctx.fillRect(ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2);
   }
 }
 
