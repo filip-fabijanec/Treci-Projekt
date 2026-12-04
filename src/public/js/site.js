@@ -12,11 +12,11 @@ const PADDLE_X = CANVAS_W / 2 - 60;
 const PADDLE_Y = CANVAS_H - 40;
 const PADDLE_WIDTH = 120;
 const PADDLE_HEIGHT = 30;
-const BALL_RADIUS = 10;
+const BALL_RADIUS = 15;
 const PADDLE_SPEED = 10;
 const BRICK_X_OFFSET = 20;
 const BRICK_Y_OFFSET = 50;
-
+const MAX_BALL_SPEED = 10;
 
 // Canvas i kontekst
 const canvas = document.getElementById("game");
@@ -36,6 +36,20 @@ let bricks = [];
 
 let colors = ["rgb(153,51,0)","rgb(255,0,0)", "rgb(255,153,204)", "rgb(0,255,0)", "rgb(255,255,153)"];
 
+function drawRect3D(x, y, width, height, color) {
+    const BORDER = 3;
+
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, width, height);
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
+    ctx.fillRect(x, y, width, BORDER);
+    ctx.fillRect(x, y, BORDER, height);
+    
+    ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
+    ctx.fillRect(x, y + height - BORDER, width, BORDER);
+    ctx.fillRect(x + width - BORDER, y, BORDER, height);
+}
 // Priprema igre
 function init() {
   canvas.width = CANVAS_W;
@@ -97,12 +111,12 @@ document.addEventListener("keydown", function (e) {
 
 // Jedan korak logike
 function update() {
-  if(score === BRICK_ROWS * BRICK_COLS) {
+  if(state === "PLAYING") {
+    if(score === BRICK_ROWS * BRICK_COLS) {
       state = "WON";
       highScore = score;
       localStorage.setItem("highScore", highScore);
     }
-  if(state === "PLAYING") {
     if(leftPressed) {
       paddle.x -= paddle.speed;
       if(paddle.x < 0) {
@@ -131,24 +145,45 @@ function update() {
     if(ball.y - ball.radius < 0) {
       ball.speedY = -ball.speedY;
     }
-    if(ball.y + ball.radius > paddle.y && ball.x > paddle.x && ball.x < paddle.x + paddle.width && ball.speedY > 0) {
+    if(ball.y + ball.radius > paddle.y && ball.y - ball.radius < paddle.y + paddle.height && ball.x > paddle.x && ball.x < paddle.x + paddle.width && ball.speedY > 0) {
+      ball.speedY = -Math.abs(ball.speedY);
       if(ball.x < paddle.x + paddle.width / 2) {
         ball.speedX = -Math.abs(ball.speedX);
       }
-      ball.speedY = -ball.speedY;
+      else {
+        ball.speedX = Math.abs(ball.speedX);
+      }
     }
     for(let brick of bricks) {
       if(!brick.destroyed) {
         if(ball.x + ball.radius > brick.x && ball.x - ball.radius < brick.x + brick.width &&
           ball.y + ball.radius > brick.y && ball.y - ball.radius < brick.y + brick.height) {
-          if(ball.y < brick.y || ball.y > brick.y + brick.height) {
-            ball.speedY = -ball.speedY;
+          let outsideX = ball.x < brick.x || ball.x > brick.x + brick.width;
+          let outsideY = ball.y < brick.y || ball.y > brick.y + brick.height;
+
+          if(outsideX && outsideY) {
+            if(ball.speedX > 0) {
+              ball.speedX = Math.min(ball.speedX + 1, MAX_BALL_SPEED);
+            }
+            else {
+              ball.speedX = Math.max(ball.speedX - 1, -MAX_BALL_SPEED);
+            }
+            if(ball.speedY > 0) {
+              ball.speedY = Math.min(ball.speedY + 1, MAX_BALL_SPEED);
+            }
+            else {
+              ball.speedY = Math.max(ball.speedY - 1, -MAX_BALL_SPEED);
+            }
+          }
+          else if(outsideX) {
+            ball.speedX = -ball.speedX;
           }
           else {
-            ball.speedX = -ball.speedX;
+            ball.speedY = -ball.speedY;
           }
           brick.destroyed = true;
           score += 1;
+          break;
         }
       }
     }
@@ -156,60 +191,73 @@ function update() {
 }
 
 // Crtanje svega prema trenutnom stanju
+// Crtanje svih objekata i poruka ovisno o stanju igre
 function draw() {
-  if(state === "START") {
     ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-    ctx.fillStyle = "white";
-    ctx.font = "bold 36px Helvetica, Verdana, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "bottom";
-    ctx.fillText("BREAKOUT", CANVAS_W / 2, CANVAS_H / 2);
-    ctx.fillStyle = "white";
-    ctx.font = "italic bold 18px Helvetica, Verdana, sans-serif";
-    ctx.textBaseline = "top";
-    ctx.fillText("Press SPACE to begin", CANVAS_W / 2, CANVAS_H / 2 + 10);
-  }
-  if(state === "PLAYING") {
-    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+
+    // Crtanje cigli
     for (let r = 0; r < BRICK_ROWS; r++) {
-      for (let c = 0; c < BRICK_COLS; c++) {
-        let brick = bricks[r * BRICK_COLS + c];
-        if (!brick.destroyed) {
-          ctx.fillStyle = colors[r];
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = "white";
-          ctx.fillRect(brick.x, brick.y, brick.width, brick.height);
+        for (let c = 0; c < BRICK_COLS; c++) {
+            let brick = bricks[r * BRICK_COLS + c];
+
+            if (!brick.destroyed) {
+                drawRect3D(brick.x, brick.y, brick.width, brick.height, colors[r]);
+            }
         }
-      }
     }
+
+    // Crtanje bodova
     ctx.fillStyle = "white";
     ctx.textAlign = "left";
     ctx.font = "bold 18px Helvetica, Verdana, sans-serif";
     ctx.textBaseline = "top";
     ctx.fillText("Score: " + score, 20, 20);
+
     ctx.textAlign = "right";
     ctx.fillText("High Score: " + highScore, CANVAS_W - 100, 20);
-    ctx.fillStyle = "gray";
-    ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
-    ctx.fillStyle = "white";
-    ctx.fillRect(ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2);
-  }
-  if(state === "GAME_OVER") {
-    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-    ctx.fillStyle= "yellow";
-    ctx.font = "bold 40px Helvetica, Verdana, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("GAME OVER", CANVAS_W / 2, CANVAS_H / 2);
-  }
-  if(state === "WON") {
-    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-    ctx.fillStyle= "yellow";
-    ctx.font = "bold 40px Helvetica, Verdana, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("WIN", CANVAS_W / 2, CANVAS_H / 2);
-  }
+
+    // Crtanje palice
+    drawRect3D(paddle.x, paddle.y, paddle.width, paddle.height, "gray");
+
+    // Crtanje loptice
+    drawRect3D(
+        ball.x - ball.radius,
+        ball.y - ball.radius,
+        ball.radius * 2,
+        ball.radius * 2,
+        "white"
+    );
+
+    // Početni ekran
+    if (state === "START") {
+        ctx.fillStyle = "white";
+        ctx.font = "bold 36px Helvetica, Verdana, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText("BREAKOUT", CANVAS_W / 2, CANVAS_H / 2);
+
+        ctx.font = "italic bold 18px Helvetica, Verdana, sans-serif";
+        ctx.textBaseline = "top";
+        ctx.fillText("Press SPACE to begin", CANVAS_W / 2, CANVAS_H / 2 + 10);
+    }
+
+    // Poruka nakon gubitka
+    if (state === "GAME_OVER") {
+        ctx.fillStyle = "yellow";
+        ctx.font = "bold 40px Helvetica, Verdana, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("GAME OVER", CANVAS_W / 2, CANVAS_H / 2);
+    }
+
+    // Poruka nakon pobjede
+    if (state === "WON") {
+        ctx.fillStyle = "yellow";
+        ctx.font = "bold 40px Helvetica, Verdana, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("WIN", CANVAS_W / 2, CANVAS_H / 2);
+    }
 }
 
 
