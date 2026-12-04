@@ -62,7 +62,7 @@ function init() {
     x: PADDLE_X + PADDLE_WIDTH / 2,
     y: PADDLE_Y - BALL_RADIUS,
     radius: BALL_RADIUS,
-    speedX: BALL_SPEED,
+    speedX: Math.random() < 0.5 ? BALL_SPEED : -BALL_SPEED,
     speedY: -BALL_SPEED
   };
 }
@@ -97,6 +97,11 @@ document.addEventListener("keydown", function (e) {
 
 // Jedan korak logike
 function update() {
+  if(score === BRICK_ROWS * BRICK_COLS) {
+      state = "WON";
+      highScore = score;
+      localStorage.setItem("highScore", highScore);
+    }
   if(state === "PLAYING") {
     if(leftPressed) {
       paddle.x -= paddle.speed;
@@ -123,22 +128,24 @@ function update() {
       }
       score = 0;
     }
-    if(ball.y - ball.radius < 0 || ball.y + ball.radius > CANVAS_H) {
+    if(ball.y - ball.radius < 0) {
       ball.speedY = -ball.speedY;
     }
-    if(ball.y + ball.radius > paddle.y && ball.x > paddle.x && ball.x < paddle.x + paddle.width) {
+    if(ball.y + ball.radius > paddle.y && ball.x > paddle.x && ball.x < paddle.x + paddle.width && ball.speedY > 0) {
       ball.speedY = -ball.speedY;
     }
-    for (let r = 0; r < BRICK_ROWS; r++) {
-      for (let c = 0; c < BRICK_COLS; c++) {
-        let brick = bricks[r * BRICK_COLS + c];
-        if (!brick.destroyed) {
-          if(ball.x + ball.radius > brick.x && ball.x - ball.radius < brick.x + brick.width &&
-             ball.y + ball.radius > brick.y && ball.y - ball.radius < brick.y + brick.height) {
-            brick.destroyed = true;
-            score += 1;
+    for(let brick of bricks) {
+      if(!brick.destroyed) {
+        if(ball.x + ball.radius > brick.x && ball.x - ball.radius < brick.x + brick.width &&
+          ball.y + ball.radius > brick.y && ball.y - ball.radius < brick.y + brick.height) {
+          if(ball.y < brick.y || ball.y > brick.y + brick.height) {
             ball.speedY = -ball.speedY;
           }
+          else {
+            ball.speedX = -ball.speedX;
+          }
+          brick.destroyed = true;
+          score += 1;
         }
       }
     }
@@ -184,7 +191,24 @@ function draw() {
     ctx.fillStyle = "white";
     ctx.fillRect(ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2);
   }
+  if(state === "GAME_OVER") {
+    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.fillStyle= "yellow";
+    ctx.font = "bold 40px Helvetica, Verdana, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("GAME OVER", CANVAS_W / 2, CANVAS_H / 2);
+  }
+  if(state === "WON") {
+    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.fillStyle= "yellow";
+    ctx.font = "bold 40px Helvetica, Verdana, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("WIN", CANVAS_W / 2, CANVAS_H / 2);
+  }
 }
+
 
 // Glavna petlja
 function loop() {
