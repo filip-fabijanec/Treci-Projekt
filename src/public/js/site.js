@@ -115,7 +115,7 @@ function draw() {
     ctx.textBaseline = "top";
     ctx.fillText("Score: " + score, 20, 20);
     ctx.textAlign = "right";
-    ctx.fillText("High Score: " + highScore, 20, 20);
+    ctx.fillText("High Score: " + highScore, CANVAS_W - 100, 20);
   }
 }
 
