@@ -21,15 +21,51 @@ let paddle = {};
 let ball = {};
 let bricks = [];
 
+let colors = ["rgb(153,51,0)","rgb(255,0,0)", "rgb(255,153,204)", "rgb(0,255,0)", "rgb(255,255,153)"];
+
 // Priprema igre
 function init() {
+  document.querySelector(".title").style.display = "none";
+  for (let r = 0; r < BRICK_ROWS; r++) {
+    for (let c = 0; c < BRICK_COLS; c++) {
+      bricks.push({
+        x: c * 80,
+        y: r * 30,
+        width: 80,
+        height: 30,
+        destroyed: false
+      });
+    }
+  }
+  paddle = {
+    x: CANVAS_W / 2 - 50,
+    y: CANVAS_H - 30,
+    width: 100,
+    height: 20,
+    speed: 5
+  };
+  ball = {
+    x: CANVAS_W / 2,
+    y: CANVAS_H / 2,
+    radius: 10,
+    speedX: BALL_SPEED,
+    speedY: BALL_SPEED
+  };
 }
 
-// Tipkovnica
-document.addEventListener("keydown", function (e) {
+
+document.addEventListener("keypress", function (e) {
+  if (e.code === "Space") {
+    state="PLAYING";
+  }
+  if(e.code === "arrowleft") {
+    leftPressed = true;
+  }
+  if(e.code === "arrowright") {
+    rightPressed = true;
+  }
 });
-document.addEventListener("keyup", function (e) {
-});
+
 
 // Jedan korak logike
 function update() {
@@ -37,6 +73,17 @@ function update() {
 
 // Crtanje svega prema trenutnom stanju
 function draw() {
+  if(state === "START") {
+    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.color = "white";
+    ctx.font = "36px Helvetica, Verdana, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("BREAKOUT", CANVAS_W / 2, CANVAS_H / 2);
+    ctx.color = "white";
+    ctx.font = "18px Helvetica, Verdana, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Press SPACE to start", CANVAS_W / 2, CANVAS_H / 2 + 10);
+  }
 }
 
 // Glavna petlja

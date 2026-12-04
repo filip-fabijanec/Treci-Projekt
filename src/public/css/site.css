@@ -5,9 +5,26 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  font-family: Helvetica, Verdana, sans-serif;
 }
 
 #game {
   background: #000;        
   border: 5px solid #fff;   
+}
+
+.title {
+    text-align: center;
+}
+
+.titleText {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.titlePress {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    font-style: italic;
 }
