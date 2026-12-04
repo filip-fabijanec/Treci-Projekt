@@ -28,10 +28,10 @@ function init() {
   for (let r = 0; r < BRICK_ROWS; r++) {
     for (let c = 0; c < BRICK_COLS; c++) {
       bricks.push({
-        x: c * 80,
-        y: r * 30,
-        width: 80,
-        height: 30,
+        x: c * 40,
+        y: r * 15,
+        width: 30,
+        height: 10,
         destroyed: false
       });
     }
