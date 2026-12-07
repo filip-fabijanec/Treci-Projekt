@@ -81,21 +81,17 @@ function init() {
   };
 }
 
-
-document.addEventListener("keypress", function (e) {
-  if (e.code === "Space") {
-    if(state === "START") {
-      state="PLAYING";
-    }
-  }
-});
-
 document.addEventListener("keyup", function (e) {
   if(e.code === "ArrowLeft") {
     leftPressed = false;
   }
   if(e.code === "ArrowRight") {
     rightPressed = false;
+  }
+  if(e.code === "Space") {
+    if(state === "START") {
+      state = "PLAYING";
+    }
   }
 });
 
@@ -114,8 +110,6 @@ function update() {
   if(state === "PLAYING") {
     if(score === BRICK_ROWS * BRICK_COLS) {
       state = "WON";
-      highScore = score;
-      localStorage.setItem("highScore", highScore);
     }
     if(leftPressed) {
       paddle.x -= paddle.speed;
@@ -134,12 +128,8 @@ function update() {
     if(ball.x - ball.radius < 0 || ball.x + ball.radius > CANVAS_W) {
       ball.speedX = -ball.speedX;
     }
-    if(ball.y + ball.radius > CANVAS_H) {
+    if(ball.y - ball.radius > CANVAS_H) {
       state = "GAME_OVER";
-      if(score > highScore) {
-        highScore = score;
-        localStorage.setItem("highScore", highScore);
-      }
     }
     if(ball.y - ball.radius < 0) {
       ball.speedY = -ball.speedY;
@@ -182,6 +172,10 @@ function update() {
           }
           brick.destroyed = true;
           score += 1;
+          if(score > highScore) {
+            highScore = score;
+            localStorage.setItem("highScore", highScore);
+          }
           break;
         }
       }
@@ -216,7 +210,7 @@ function draw() {
     ctx.fillText("High Score: " + highScore, CANVAS_W - 100, 20);
 
     // Crtanje palice
-    drawRect3D(paddle.x, paddle.y, paddle.width, paddle.height, "gray");
+    drawRect3D(paddle.x, paddle.y, paddle.width, paddle.height, "lightgray");
 
     // Crtanje loptice
     drawRect3D(
@@ -232,12 +226,12 @@ function draw() {
         ctx.fillStyle = "white";
         ctx.font = "bold 36px Helvetica, Verdana, sans-serif";
         ctx.textAlign = "center";
-        ctx.textBaseline = "bottom";
+        ctx.textBaseline = "middle";
         ctx.fillText("BREAKOUT", CANVAS_W / 2, CANVAS_H / 2);
 
         ctx.font = "italic bold 18px Helvetica, Verdana, sans-serif";
         ctx.textBaseline = "top";
-        ctx.fillText("Press SPACE to begin", CANVAS_W / 2, CANVAS_H / 2 + 10);
+        ctx.fillText("Press SPACE to begin", CANVAS_W / 2, CANVAS_H / 2 + 28);
     }
 
     // Poruka nakon gubitka
