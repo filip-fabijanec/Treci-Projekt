@@ -168,19 +168,19 @@ function update() {
           let outsideY = ball.y < brick.y || ball.y > brick.y + brick.height;
           // Odbijanje loptice ako je pala na kut cigle te povećavanje brzine
           if(outsideX && outsideY) {
-            // Ako je loptica pala na lijevi kut cigle
+            // Ako se loptica kreće prema desno
             if(ball.speedX > 0) {
               ball.speedX = -Math.min(ball.speedX + 1, MAX_BALL_SPEED);
             }
-            // Ako je loptica pala na desni kut cigle
+            // Ako se loptica kreće prema lijevo
             else {
               ball.speedX = -Math.max(ball.speedX - 1, -MAX_BALL_SPEED);
             }
-            // Ako je loptica pala na gornji kut cigle
+            // Ako se loptica kreće prema dolje
             if(ball.speedY > 0) {
               ball.speedY = -Math.min(ball.speedY + 1, MAX_BALL_SPEED);
             }
-            // Ako je loptica pala na donji kut cigle
+            // Ako se loptica kreće prema gore
             else {
               ball.speedY = -Math.max(ball.speedY - 1, -MAX_BALL_SPEED);
             }
