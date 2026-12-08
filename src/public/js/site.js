@@ -33,27 +33,30 @@ let rightPressed = false;
 let paddle = {};
 let ball = {};
 let bricks = [];
-
+// Boje cigli
 let colors = ["rgb(153,51,0)","rgb(255,0,0)", "rgb(255,153,204)", "rgb(0,255,0)", "rgb(255,255,153)"];
 
+// Crtanje 3D pravokutnika
 function drawRect3D(x, y, width, height, color) {
     const BORDER = 3;
-
+    // Glavni pravokutnik
     ctx.fillStyle = color;
     ctx.fillRect(x, y, width, height);
-
+    // Rubovi gore i lijevo
     ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
     ctx.fillRect(x, y, width, BORDER);
     ctx.fillRect(x, y, BORDER, height);
-    
-    ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
+    // Rubovi dolje i desno
+    ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
     ctx.fillRect(x, y + height - BORDER, width, BORDER);
     ctx.fillRect(x + width - BORDER, y, BORDER, height);
 }
 // Priprema igre
 function init() {
+  // Postavljanje dimenzija canvas-a
   canvas.width = CANVAS_W;
   canvas.height = CANVAS_H;
+  // Inicijalizacija cigli
   for (let r = 0; r < BRICK_ROWS; r++) {
     for (let c = 0; c < BRICK_COLS; c++) {
       bricks.push({
@@ -65,6 +68,7 @@ function init() {
       });
     }
   }
+  // Inicijalizacija palice
   paddle = {
     x: PADDLE_X,
     y: PADDLE_Y,
@@ -72,6 +76,7 @@ function init() {
     height: PADDLE_HEIGHT,
     speed: PADDLE_SPEED
   };
+  // Inicijalizacija loptice
   ball = {
     x: PADDLE_X + PADDLE_WIDTH / 2,
     y: PADDLE_Y - BALL_RADIUS,
@@ -80,7 +85,7 @@ function init() {
     speedY: -BALL_SPEED
   };
 }
-
+// Detekcija tipki
 document.addEventListener("keyup", function (e) {
   if(e.code === "ArrowLeft") {
     leftPressed = false;
@@ -94,7 +99,7 @@ document.addEventListener("keyup", function (e) {
     }
   }
 });
-
+// Detekcija tipki
 document.addEventListener("keydown", function (e) {
   if(e.code === "ArrowLeft") {
     leftPressed = true;
@@ -108,34 +113,44 @@ document.addEventListener("keydown", function (e) {
 // Jedan korak logike
 function update() {
   if(state === "PLAYING") {
+    // Provjera pobjede
     if(score === BRICK_ROWS * BRICK_COLS) {
       state = "WON";
     }
+    // Pomicanje palice lijevo
     if(leftPressed) {
       paddle.x -= paddle.speed;
       if(paddle.x < 0) {
         paddle.x = 0;
       }
     }
+    // Pomicanje palice desno
     if(rightPressed) {
       paddle.x += paddle.speed;
       if(paddle.x + paddle.width > CANVAS_W) {
         paddle.x = CANVAS_W - paddle.width;
       }
     }
+    // Pomicanje loptice
     ball.x += ball.speedX;
     ball.y += ball.speedY;
+    // Odbijanje loptice od zidova lijevo i desno
     if(ball.x - ball.radius < 0 || ball.x + ball.radius > CANVAS_W) {
       ball.speedX = -ball.speedX;
     }
+    // Kraj igre ako loptica padne ispod donjeg ruba canvas-a
     if(ball.y - ball.radius > CANVAS_H) {
       state = "GAME_OVER";
     }
+    // Odbijanje loptice od gornjeg ruba canvas-a
     if(ball.y - ball.radius < 0) {
       ball.speedY = -ball.speedY;
     }
+    // Odbijanje loptice od palice
     if(ball.y + ball.radius >= paddle.y && ball.y - ball.radius <= paddle.y + paddle.height && ball.x + ball.radius >= paddle.x && ball.x - ball.radius <= paddle.x + paddle.width && ball.speedY > 0) {
+      // Odbijanje loptice od palice prema gore
       ball.speedY = -Math.abs(ball.speedY);
+      // Odbijanje loptice od palice prema lijevo ili desno ovisno o tome gdje je pala
       if(ball.x < paddle.x + paddle.width / 2) {
         ball.speedX = -Math.abs(ball.speedX);
       }
@@ -143,39 +158,49 @@ function update() {
         ball.speedX = Math.abs(ball.speedX);
       }
     }
+    // Odbijanje loptice od cigli i uništavanje cigli
     for(let brick of bricks) {
       if(!brick.destroyed) {
         if(ball.x + ball.radius > brick.x && ball.x - ball.radius < brick.x + brick.width &&
           ball.y + ball.radius > brick.y && ball.y - ball.radius < brick.y + brick.height) {
           let outsideX = ball.x < brick.x || ball.x > brick.x + brick.width;
           let outsideY = ball.y < brick.y || ball.y > brick.y + brick.height;
-
+          // Odbijanje loptice ako je pala na rub cigle te povećavanje brzine
           if(outsideX && outsideY) {
+            // Ako je loptica pala na lijevi rub cigle
             if(ball.speedX > 0) {
               ball.speedX = -Math.min(ball.speedX + 1, MAX_BALL_SPEED);
             }
+            // Ako je loptica pala na desni rub cigle
             else {
               ball.speedX = -Math.max(ball.speedX - 1, -MAX_BALL_SPEED);
             }
+            // Ako je loptica pala na gornji rub cigle
             if(ball.speedY > 0) {
               ball.speedY = -Math.min(ball.speedY + 1, MAX_BALL_SPEED);
             }
+            // Ako je loptica pala na donji rub cigle
             else {
               ball.speedY = -Math.max(ball.speedY - 1, -MAX_BALL_SPEED);
             }
           }
+          // Odbijanje loptice ako je pala na desnu ili lijevu stranu cigle
           else if(outsideX) {
             ball.speedX = -ball.speedX;
           }
+          // Odbijanje loptice ako je pala na gornju ili donju stranu cigle
           else {
             ball.speedY = -ball.speedY;
           }
+          // Uništavanje cigle i povećavanje broja bodova
           brick.destroyed = true;
           score += 1;
+          // Provjera i spremanje novog rekorda ako je postignut
           if(score > highScore) {
             highScore = score;
             localStorage.setItem("highScore", highScore);
           }
+          // Prekidanje petlje ako loptica udarila u dvije cigle u istom koraku kako se smjer ne bi mijenjao dva puta
           break;
         }
       }
@@ -183,9 +208,9 @@ function update() {
   }
 }
 
-// Crtanje svega prema trenutnom stanju
 // Crtanje svih objekata i poruka ovisno o stanju igre
 function draw() {
+    // Brisanje canvas-a
     ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
 
     // Crtanje cigli
@@ -205,7 +230,7 @@ function draw() {
     ctx.font = "bold 18px Helvetica, Verdana, sans-serif";
     ctx.textBaseline = "top";
     ctx.fillText("Score: " + score, 20, 20);
-
+    // Crtanje rekorda
     ctx.textAlign = "right";
     ctx.fillText("High Score: " + highScore, CANVAS_W - 100, 20);
 
