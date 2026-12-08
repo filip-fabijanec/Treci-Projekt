@@ -38,15 +38,16 @@ let colors = ["rgb(153,51,0)","rgb(255,0,0)", "rgb(255,153,204)", "rgb(0,255,0)"
 
 // Crtanje 3D pravokutnika
 function drawRect3D(x, y, width, height, color) {
+    // Debljina rubova
     const BORDER = 3;
-    // Glavni pravokutnik
+    // Glavni pravokutnik u boji cigle
     ctx.fillStyle = color;
     ctx.fillRect(x, y, width, height);
-    // Rubovi gore i lijevo
+    // Rubovi gore i lijevo u prozirnoj bijeloj boji
     ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
     ctx.fillRect(x, y, width, BORDER);
     ctx.fillRect(x, y, BORDER, height);
-    // Rubovi dolje i desno
+    // Rubovi dolje i desno u prozirnoj crnoj boji
     ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
     ctx.fillRect(x, y + height - BORDER, width, BORDER);
     ctx.fillRect(x + width - BORDER, y, BORDER, height);
@@ -85,7 +86,7 @@ function init() {
     speedY: -BALL_SPEED
   };
 }
-// Detekcija tipki
+// Detekcija kada se tipka otpusti
 document.addEventListener("keyup", function (e) {
   if(e.code === "ArrowLeft") {
     leftPressed = false;
@@ -99,7 +100,7 @@ document.addEventListener("keyup", function (e) {
     }
   }
 });
-// Detekcija tipki
+// Detekcija kada se tipka pritisne
 document.addEventListener("keydown", function (e) {
   if(e.code === "ArrowLeft") {
     leftPressed = true;
@@ -165,21 +166,21 @@ function update() {
           ball.y + ball.radius > brick.y && ball.y - ball.radius < brick.y + brick.height) {
           let outsideX = ball.x < brick.x || ball.x > brick.x + brick.width;
           let outsideY = ball.y < brick.y || ball.y > brick.y + brick.height;
-          // Odbijanje loptice ako je pala na rub cigle te povećavanje brzine
+          // Odbijanje loptice ako je pala na kut cigle te povećavanje brzine
           if(outsideX && outsideY) {
-            // Ako je loptica pala na lijevi rub cigle
+            // Ako je loptica pala na lijevi kut cigle
             if(ball.speedX > 0) {
               ball.speedX = -Math.min(ball.speedX + 1, MAX_BALL_SPEED);
             }
-            // Ako je loptica pala na desni rub cigle
+            // Ako je loptica pala na desni kut cigle
             else {
               ball.speedX = -Math.max(ball.speedX - 1, -MAX_BALL_SPEED);
             }
-            // Ako je loptica pala na gornji rub cigle
+            // Ako je loptica pala na gornji kut cigle
             if(ball.speedY > 0) {
               ball.speedY = -Math.min(ball.speedY + 1, MAX_BALL_SPEED);
             }
-            // Ako je loptica pala na donji rub cigle
+            // Ako je loptica pala na donji kut cigle
             else {
               ball.speedY = -Math.max(ball.speedY - 1, -MAX_BALL_SPEED);
             }
@@ -281,9 +282,13 @@ function draw() {
 
 // Glavna petlja
 function loop() {
+  // Ažuriranje logike igre
   update();
+  // Crtanje svih objekata
   draw();
 }
 
+// Inicijalizacija igre
 init();
+// Pokretanje glavne petlje u intervalu od 20 milisekundi
 setInterval(loop, 20);
